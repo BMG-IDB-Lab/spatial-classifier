@@ -1,4 +1,4 @@
-# Spatial Classifier
+# sClass
 
 Single-cell and single-nucleus RNA sequencing enable detailed analysis of cellular diversity and experimental changes in cell composition and gene expression, but tissue dissociation removes anatomical context. Whole-brain spatial transcriptomic atlases offer an opportunity to recover regional information from independently collected sequencing datasets. Here, we present a workflow for anatomical annotation of neuronal transcriptomes using a mouse MERFISH reference and evaluate it in hypothalamic, midbrain and thalamic datasets. The workflow combines scVI integration with scANVI label transfer to assign regional and subregional identities. Inclusion of surrounding structures enables identification of likely off-target populations originating from adjacent regions while retaining anatomically mixed categories.
 
