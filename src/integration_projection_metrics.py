@@ -20,7 +20,7 @@ import torch
 import scvi
 
 
-def integration_projection(INPUT_PATH):
+def integration_projection(adata_ref, INPUT_PATH, OUTPUT_PATH, INPUT_REGION, result_name,if_write_adata, if_write_meta, if_write_probs):
     
     adata_sc = sc.read_h5ad(INPUT_PATH)
     
@@ -164,6 +164,11 @@ def integration_projection(INPUT_PATH):
     probs = scanvi_model.predict(joint,soft=True)[is_rna]
 
 
-    adata_sc.obs.to_csv(f'{OUTPUT_DIR}/meta')
+    if if_write_meta==True:
+        adata_sc.obs.to_csv(f'{OUTPUT_PATH}/meta_{result_name}.csv')
+    if if_write_adata==True:
+        adata_sc.write_h5ad(f'{OUTPUT_PATH}/{result_name}.h5ad')
+    if if_write_probs==True:
+        probs.to_csv(f'{OUTPUT_PATH}/probabilities_{result_name}.csv')
 
     return adata_sc
