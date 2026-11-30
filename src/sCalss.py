@@ -44,16 +44,23 @@ def main():
     
     if args.Prefetch_flag == True:
         files = download_zhuang_abca(output_dir=args.REF_DIR)
+        print(f"Downloading is finished at {args.REF_DIR}")
+        sys.exit(0)
     elif args.already_downloaded == True:
         adata_ref = create_meta_and_adata(args.INPUT_REGION, args.REF_DIR, args.write_reference)
         adata_sc = integration_projection(adata_ref, args.INPUT_DIR, args.OUTPUT_DIR, args.RUN_NAME, 
                                           args.write_adata. args.write_meta, args.write_probs)
+        print(f"Projection with previously existing reference is finished, results are at {args.OUTPUT_DIR}")
+        sys.exit(0)
         
     elif args.already_downloaded == False:
         files = download_zhuang_abca(output_dir=args.REF_DIR)
         adata_ref = create_meta_and_adata(args.INPUT_REGION, args.REF_DIR, args.write_reference)
         adata_sc = integration_projection(adata_ref, args.INPUT_DIR, args.OUTPUT_DIR, args.RUN_NAME, 
                                           args.write_adata. args.write_meta, args.write_probs)
+        
+        print(f"Projection is finished, results are at {args.OUTPUT_DIR}")
+        sys.exit(0)
         
 if __name__ == "__main__":
     main()
