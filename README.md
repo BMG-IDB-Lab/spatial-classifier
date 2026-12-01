@@ -13,13 +13,9 @@ Author checklist:
   or update the image links below if you rename them.
 - Remove this checklist and the visible Blueprint note when ready to publish.
 -->
-
-- [Basic usage](#basic-usage)
-- [Advanced usage](#advanced-usage)
-
 ## Basic usage
 
-Basic full workflow consists of downloading reference files, subsetting them to the region of interest with surrounding structures and runnin integration with label transfering on input + reference datasets. If reference was already downloaded or/and subsetted, shorter subroutines can be ran
+Basic full workflow consists of downloading reference files, subsetting them to the region of interest with surrounding structures and running integration with label transferring on input + reference datasets. If reference was already downloaded or/and subsetted, shorter subroutines can be ran
 
 ### 1. Installation
 
@@ -29,11 +25,12 @@ Installtaion requires clonning of the repository and installation of projection 
 git clone https://github.com/BMG-IDB-Lab/spatial-classifier
 cd spatial-classifier
 conda create -f environments/projection_environment.yml
+conda activate projection_environment
 ```
 
 ### 2. Prepare the inputs
 
-Input preparation can be done separately or through the launch of full workflow or through running specific scripts for each of those steps.
+Input preparation can be done through the launch of full workflow or through running specific scripts for each of those steps.
 
 If you decide to run those scripts separately, do the following:
 
@@ -47,21 +44,46 @@ There are two basic ways to run the classifier:
 1. As a full workflow:
 
 ```bash
-python3 src/conductor.py \
-  --reference_dir  REFERENCE_DIR\ #where to upload references
-  --input_dir INPUT_FILE_DIR
-  --base True
+python sClass.py \
+  --INPUT_DIR "$QUERY_H5AD" \
+  --OUTPUT_DIR "$RESULTS_DIR" \
+  --REF_DIR "$REFERENCE_DIR" \
+  --INPUT_REGION "$REGION_ID" \
+  --RUN_NAME "$RUN_NAME" \
+  --write_meta
 ```
+
+| Required argument | What to supply |
+| --- | --- |
+| `--INPUT_DIR` | Absolute path to the query **file**, including its `.h5ad` extension. |
+| `--OUTPUT_DIR` | Absolute path to the directory for projection results. |
+| `--REF_DIR` | Absolute path to the directory where the downloader stores reference files or where an earlier download is located. |
+| `--INPUT_REGION` | Brain region of origin for the query. The reference preparation function interprets this string. |
+| `--RUN_NAME` | A name identifying this run, such as `mouse_01`. |
 
 2. As subprocess without downloading and reference subsetting steps:
 
 ```bash
-python3 src/conductor.py \
-  --sub True \
-  --reference_dir  REFERENCE_DIR\ #where already uploaded references are already located
-  --input_dir INPUT_FILE_DIR
-  --base True
+python main.py \
+  --INPUT_DIR "$QUERY_H5AD" \
+  --OUTPUT_DIR "$RESULTS_DIR" \
+  --REF_DIR "$REFERENCE_DIR" \
+  --INPUT_REGION "$REGION_ID" \
+  --RUN_NAME "$RUN_NAME" \
+  --already_downloaded \
+  --write_adata --write_meta --write_probs
 ```
+
+### Choose what to save
+
+Supply each write flag by name alone. The projection function controls filenames and metadata column names under `--OUTPUT_DIR`.
+
+| Flag | Default | Effect during classification |
+| --- | --- | --- |
+| `--write_adata` | Off after the parser fix below | Requests the classified query AnnData object. |
+| `--write_meta` | Off | Requests metadata with the classification results for each query cell. |
+| `--write_probs` | Off | Requests class probabilities for each query cell. |
+| `--write_reference` | Always on | Passes `True` to `create_meta_and_adata` for reference writing. The flag has `action="store_true"` and `default=True`, so omitting it also passes `True`. |
 
 ### 4. Inspect the results
 
@@ -72,39 +94,5 @@ Basic run will produce spatially annotated dataset, prediction table for cells a
 | `spatially_annotated.h5ad` | Spatially annotated adata object with two new columns 'Spatial_clust', 'Spatial_region', conataining two levels of spatial annotatio. |
 | `cells_annotated.csv` | Metadata from adata object  |
 | `summary.csv` | scIB metrics for integration and summary for cell projection |
-
-
-## Advanced usage
-
-Advanced workflow contains additional options with plotting module for results and probabiity outputs for cell projections 
-
-### 1. Plotting module
-
-As with basic workflow, plotting module can be called as a flag in full pipeline or as a separate script for plotting:
-
-1. As a full workflow:
-
-```bash
-python3 src/conductor.py \
-  --sub False \
-  --reference_dir  REFERENCE_DIR\ #where to upload references
-  --input_dir INPUT_FILE_DIR
-  --base False #running it without --base flag at all or setting it to False    
-```
-
-2. As subprocess without downloading and reference subsetting steps:
-
-```bash
-python3 src/plotter.py \
-  --input INPUT_DIR \ # already spatially annotated input file
-  --fig_dir OUTPUT_FIGURE_DIR
-```
-Additional images will contain visualizations, such as UMAP with input projected on reference, UMAP with spatially annotated input dataset and sankey plot for distribution of annotated cells:
-
-![Placeholder for the advanced usage workflow or diagnostic results](/images/flow_plot.png)
-
-### 2. Probabiity outputs
-
-To get additional table with assigned probability of annotation through all of available classes for each cell you only need to add --prob True flag to any of the launches of the conductor.py. As results, table with probablility distribution of annotation for each cell will be added to output directory.
 
 
