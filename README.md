@@ -17,7 +17,7 @@ Author checklist:
 
 Basic full workflow consists of downloading reference files, subsetting them to the region of interest with surrounding structures and running integration with label transferring on input + reference datasets. If reference was already downloaded or/and subsetted, shorter subroutines can be ran
 
-### 1. Installation
+### Installation
 
 Installtaion requires clonning of the repository and installation of projection environment
 
@@ -28,18 +28,7 @@ conda create -f environments/projection_environment.yml
 conda activate projection_environment
 ```
 
-### 2. Prepare the inputs
-
-Input preparation can be done through the launch of full workflow or through running specific scripts for each of those steps.
-
-If you decide to run those scripts separately, do the following:
-
-```bash
-python3 src/downloader.py -o OUTPUT_DIR
-python3 src/reference_subsetting.py --region REGION_OF_INTEREST -i REFERENCE_DIR -o --OUTPUT_DIR
-```
-
-### 3. Run the classifier
+### Run the classifier
 There are two basic ways to run the classifier:
 1. As a full workflow:
 
@@ -85,7 +74,7 @@ Supply each write flag by name alone. The projection function controls filenames
 | `--write_probs` | Off | Requests class probabilities for each query cell. |
 | `--write_reference` | Always on | Passes `True` to `create_meta_and_adata` for reference writing. The flag has `action="store_true"` and `default=True`, so omitting it also passes `True`. |
 
-### 4. Inspect the results
+### Inspect the results
 
 Basic run will produce spatially annotated dataset, prediction table for cells as metadata and summary with integration metrics.
 
