@@ -53,7 +53,7 @@ python sClass.py \
 2. As subprocess without downloading and reference subsetting steps:
 
 ```bash
-python main.py \
+python  sClass.py \
   --INPUT_DIR "$QUERY_H5AD" \
   --OUTPUT_DIR "$RESULTS_DIR" \
   --REF_DIR "$REFERENCE_DIR" \
